@@ -1,0 +1,94 @@
+{
+  "license": "MIT",
+  "name": "@turystack/react-charts",
+  "description": "TuryStack charts for React on the web, drawn with ECharts and themed by react-ui's design tokens.",
+  "private": false,
+  "version": "1.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.12.3",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/web/index.js",
+  "module": "./dist/web/index.js",
+  "types": "./dist/web/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/web/index.d.ts",
+      "import": "./dist/web/index.js",
+      "default": "./dist/web/index.js"
+    },
+    "./web": {
+      "types": "./dist/web/index.d.ts",
+      "import": "./dist/web/index.js",
+      "default": "./dist/web/index.js"
+    },
+    "./styles.css": "./dist/index.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "test": "vitest run",
+    "test:cov": "vitest run --coverage",
+    "lint": "biome lint ./src ./tests",
+    "format": "biome format --write ./src ./tests",
+    "check": "biome check ./src ./tests",
+    "check:fix": "biome check --write ./src ./tests",
+    "prepack": "pnpm run build && pnpm run check:exports",
+    "check:exports": "node scripts/check-package-exports.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/turystack/react-charts.git"
+  },
+  "dependencies": {
+    "echarts": "6.1.0",
+    "tailwind-merge": "^3.5.0",
+    "tailwind-variants": "^3.2.2"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.4",
+    "@tailwindcss/vite": "^4.2.1",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.6",
+    "@types/node": "^24.12.0",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@typescript/typescript6": "^6.0.2",
+    "@vitejs/plugin-react": "6.0.3",
+    "@vitest/coverage-v8": "^4.1.10",
+    "jsdom": "^28.1.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "tailwindcss": "^4.2.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.1.5",
+    "vite-plugin-dts": "5.0.3",
+    "vitest": "^4.1.10"
+  },
+  "turystack": {
+    "catalog": {
+      "level": "when-needed",
+      "area": "Web",
+      "purpose": "Charts: line, area, bar and donut, and a tiny trend line",
+      "useWhen": "The screen compares values or shows how one changes over time",
+      "instead": "A single number is shown as the number; a few values, as a table",
+      "requires": "The styles of react-ui. It is heavy: load it only where it appears"
+    }
+  }
+}

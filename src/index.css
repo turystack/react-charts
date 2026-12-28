@@ -1,0 +1,28 @@
+/*
+ * Utilities only. The values behind every token (--chart-1…5, --border,
+ * --muted-foreground, --popover, --success…) are react-ui's: it defines them on :root
+ * and switches them under .dark, so this sheet ships no colour of its own and
+ * no preflight — it is meant to sit after @turystack/react-ui/styles.css.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+/* Only the class lists in the web components — not docs, tests or README. */
+@source "./web";
+@source not "./web/**/*.test.tsx";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-foreground: var(--foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-success: var(--success);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+}
